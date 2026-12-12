@@ -9,6 +9,8 @@ import { Loader } from "@/components/Loader";
 import { Cursor } from "@/components/Cursor";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Background } from "@/components/Background";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { Spotlight } from "@/components/Spotlight";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -46,8 +48,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef2f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d1420" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f3ed" },
+    { media: "(prefers-color-scheme: dark)", color: "#070914" },
   ],
   colorScheme: "dark light",
 };
@@ -77,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: seenScript }} />
         <noscript>
-          <style>{`.loader{display:none!important}.hero-in{opacity:1!important;animation:none!important}`}</style>
+          <style>{`.loader{display:none!important}.hero-in{opacity:1!important;animation:none!important}.char-in{transform:none!important;animation:none!important}`}</style>
         </noscript>
       </head>
       <body>
@@ -90,6 +92,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>
           <Loader />
           <Background />
+          <SmoothScroll />
+          <Spotlight />
           <ScrollProgress />
           <Cursor />
           {children}

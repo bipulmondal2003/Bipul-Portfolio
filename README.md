@@ -25,12 +25,16 @@ All text, links, projects, skills, education and the timeline live in **`src/dat
 | Hero headline and intro | `hero` |
 | Add or change a project | `projects` (and a diagram in `src/components/ProjectDiagram.tsx`) |
 | Skills | `skillGroups`, `otherSkills` |
+| "Open to opportunities" badge | `availability` (set `show: false` to hide it) |
+| Rotating hero words | `roleWords` |
+| LeetCode / Codeforces / GeeksforGeeks | `practicePlatforms`: add a `url` and the chip becomes a link |
+| Project screenshots | drop images in `public/projects/` and add an `image` field (`src`, `alt`, `width`, `height`) to the project; it replaces the diagram and gets a hover zoom |
 | Education, certificates, timeline | `education`, `certificates`, `training`, `journey` |
 | Resume file | replace `public/Bipul_Mondal_CV.pdf` (keep the name, or update `site.resume`) |
 | Colours | CSS variables at the top of `src/app/globals.css` |
 | Nodes in the hero graph | `nodes` and `edges` in `src/components/RouteGraph.tsx` |
 
-**Skill bars are evidence, not ratings.** Each bar counts how many of the featured projects use that skill (set through `usedIn`). No proficiency percentages are invented.
+**Skills are evidence, not ratings.** The filter highlights which skills each project used (set through `usedIn`). No proficiency percentages are invented.
 
 ## Environment variables
 
@@ -70,13 +74,15 @@ src/
 public/           resume PDF
 ```
 
-Features: dark and light themes, a loader that plays once per session, a custom cursor ring for mouse users, scroll-linked timeline, mobile menu, structured data (JSON-LD), and Open Graph and Twitter cards.
+Design and motion: aurora background with grain, glassmorphism and animated gradient borders, a floating navbar with a sliding active indicator, a bento About section, 3D tilt cards, magnetic buttons, an interactive particle field, a cursor-reactive name, Lenis smooth scrolling, a circular View Transition theme switch, a scroll-lit timeline, and a custom cursor for mouse users only. Also structured data (JSON-LD) and Open Graph and Twitter cards.
+
+Motion primitives live in `src/components/motion/` (`Magnetic`, `Tilt`, `Reveal`, `SplitText`, `CountUp`).
 
 ## Accessibility and performance
 
 - Semantic landmarks, a skip link, visible keyboard focus and labelled controls throughout.
 - The graph nodes work with keyboard (Tab, then Enter or Space).
-- `prefers-reduced-motion` turns off the loader, cursor, entrance animations and drifting background, and shows the final state of every animation.
+- `prefers-reduced-motion` turns off the loader, cursor, smooth scrolling, particles, entrance animations and drifting background, and shows the final state of every animation.
 - Fonts are bundled (no external font requests). Pages are statically generated and animation code is limited to the sections that need it.
 
 ## Notes

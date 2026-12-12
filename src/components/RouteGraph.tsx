@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { useMemo, useState } from "react";
 import { shortestPath, type GraphEdge, type GraphNode } from "@/lib/dijkstra";
 
@@ -58,7 +59,7 @@ const labelOffset: Record<Label, { dx: number; dy: number; anchor: "start" | "mi
 };
 
 export function RouteGraph() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [source, setSource] = useState("idea");
   const [target, setTarget] = useState("vercel");
 
@@ -83,7 +84,7 @@ export function RouteGraph() {
   const names = pathIds.map((id) => byId.get(id)!.label);
 
   return (
-    <figure className="glass rounded-3xl p-3 sm:p-5">
+    <figure className="glass gborder rounded-3xl p-3 sm:p-5">
       <svg
         viewBox="0 0 600 560"
         role="group"

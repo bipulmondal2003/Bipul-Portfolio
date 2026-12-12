@@ -27,11 +27,23 @@ export const navLinks = [
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "activity", label: "GitHub" },
+  { id: "presence", label: "Online" },
   { id: "education", label: "Education" },
   { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" },
 ] as const;
+
+/**
+ * Availability badge in the hero. This is a statement about Bipul, so keep it
+ * accurate: edit or set `show: false` to hide the badge.
+ */
+export const availability = {
+  show: true,
+  label: "Open to opportunities",
+};
+
+/** Rotating line under the name. Each item is something built in a CV project. */
+export const roleWords = ["RAG chat apps", "real\u2011time platforms", "ML dashboards", "secure JWT APIs"];
 
 export const hero = {
   headline: "I build full stack products around AI and real‑time systems.",
@@ -44,6 +56,7 @@ export const hero = {
 /* ------------------------------------------------------------------ */
 
 export type ProjectId = "rag" | "rideshare" | "analyzer";
+export type AccentToken = "path" | "pin" | "glow";
 
 export type Project = {
   id: ProjectId;
@@ -54,6 +67,14 @@ export type Project = {
   stack: string[];
   github: string;
   live?: string;
+  /** Colour tokens (see globals.css) for this project's gradient border and glow. */
+  accent: [AccentToken, AccentToken];
+  /**
+   * Optional real screenshot, e.g. { src: "/projects/rag.png", alt: "..." }.
+   * Put the file in public/projects/. When set it replaces the diagram preview
+   * and zooms on hover.
+   */
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
 export const projects: Project[] = [
@@ -79,6 +100,7 @@ export const projects: Project[] = [
       "NextAuth",
     ],
     github: "https://github.com/bipulmondal2003/Chat-with-your-Document",
+    accent: ["path", "glow"],
     live: "https://chat-with-documents-eight.vercel.app",
   },
   {
@@ -106,6 +128,7 @@ export const projects: Project[] = [
       "Jest",
     ],
     github: "https://github.com/bipulmondal2003/Carpooling-and-Ride-Sharing-Platform",
+    accent: ["pin", "path"],
     live: "https://rideshare-kwyg.onrender.com/",
   },
   {
@@ -132,6 +155,7 @@ export const projects: Project[] = [
       "CSS3",
     ],
     github: "https://github.com/bipulmondal2003/Student_Performance_Analyzer",
+    accent: ["glow", "pin"],
   },
 ];
 
@@ -141,18 +165,46 @@ export const projects: Project[] = [
 
 export const about = {
   heading: "Third-year CSE student who learns by shipping.",
-  paragraphs: [
+  intro:
     "I'm studying B.Tech in Computer Science and Engineering at Lovely Professional University, after a diploma in Computer Science and Technology at Nalhati Government Polytechnic. I work across the stack: React and Next.js on the front end, Node.js and Express on the back end, MongoDB and MySQL underneath.",
+  focus:
     "AI and machine learning take a good share of my project time: a retrieval-augmented chat app over vector search, and a Scikit-learn model that predicts student performance.",
-    "I practise the fundamentals alongside building. I've solved 250+ problems on LeetCode, Codeforces and GeeksforGeeks, finished a DSA placement boot camp, and study operating systems, computer networks and system design. My projects use real tooling: Jest for tests, Vercel and Render for hosting.",
-    "Next, I want to join a team as a software engineer, build full stack products, and go deeper on system design and AI.",
+  interests: [
+    "Full stack web development",
+    "AI and machine learning",
+    "Data structures and algorithms",
+    "System design",
+    "Operating systems",
+    "Computer networks",
   ],
-  facts: [
-    { label: "Studying", value: "B.Tech CSE, Lovely Professional University" },
-    { label: "Focus", value: "Full stack web, AI/ML applications" },
-    { label: "Practice", value: "250+ competitive programming problems" },
-    { label: "Certificates", value: "3, plus a DSA placement boot camp" },
+  /** Every number here appears in the CV. */
+  stats: [
+    { value: 250, suffix: "+", label: "competitive programming problems", detail: "LeetCode, Codeforces and GeeksforGeeks" },
+    { value: 45, suffix: "+", label: "API endpoints in one project", detail: "JWT-secured, in the Ride-Sharing system" },
+    { value: 3, suffix: "", label: "certificates earned", detail: "plus a DSA placement boot camp" },
   ],
+  philosophy: [
+    {
+      title: "Practise the fundamentals daily",
+      body: "250+ problems solved with consistent daily practice, plus a DSA placement boot camp in C++ and Java.",
+    },
+    {
+      title: "Build it, test it, ship it",
+      body: "Projects use Jest for tests and real hosting: Vercel and Render, not just localhost.",
+    },
+    {
+      title: "Go deeper on the hard parts",
+      body: "Vector search, real-time sockets and model evaluation: each project picks one hard problem to learn properly.",
+    },
+  ],
+  goal: "Next, I want to join a team as a software engineer, build full stack products, and go deeper on system design and AI.",
+  education: {
+    school: "Lovely Professional University",
+    degree: "B.Tech, Computer Science and Engineering",
+    period: "Aug 2025 – Present",
+    score: "CGPA 7.57",
+    previous: "Diploma in Computer Science and Technology, Nalhati Government Polytechnic (CGPA 7.82)",
+  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -252,6 +304,16 @@ export const projectNames: Record<ProjectId | "dsa", string> = {
   dsa: "DSA boot camp",
 };
 
+/**
+ * Coding-practice platforms named in the CV. The CV gives no profile URLs, so
+ * none are linked. Add a `url` to any entry and it becomes a link on the site.
+ */
+export const practicePlatforms: { name: string; url?: string }[] = [
+  { name: "LeetCode" },
+  { name: "Codeforces" },
+  { name: "GeeksforGeeks" },
+];
+
 /* ------------------------------------------------------------------ */
 /* Education, certificates, journey                                    */
 /* ------------------------------------------------------------------ */
@@ -312,6 +374,7 @@ export const training = {
 export type JourneyItem = {
   date: string;
   title: string;
+  kind: "education" | "cert" | "project" | "training";
   detail: string;
 };
 
@@ -320,51 +383,61 @@ export const journey: JourneyItem[] = [
   {
     date: "Mar 2021 – Apr 2022",
     title: "Finished Intermediate at Chandpara High School",
+    kind: "education",
     detail: "Scored 88.4%.",
   },
   {
     date: "Aug 2022 – Jun 2025",
     title: "Diploma in Computer Science and Technology",
+    kind: "education",
     detail: "Nalhati Government Polytechnic. Graduated with a CGPA of 7.82.",
   },
   {
     date: "Aug 2025",
     title: "Started B.Tech CSE at Lovely Professional University",
+    kind: "education",
     detail: "Currently in progress, CGPA 7.57.",
   },
   {
     date: "Oct 2025",
     title: "C++ Skill Up certificate",
+    kind: "cert",
     detail: "GeeksforGeeks.",
   },
   {
     date: "Jan 2026",
     title: "Python Skill Up certificate",
+    kind: "cert",
     detail: "GeeksforGeeks.",
   },
   {
     date: "Mar – Apr 2026",
     title: "Built the Student Performance Analyzer",
+    kind: "project",
     detail: "Python, Scikit-learn and Streamlit, tested on 600 student data points.",
   },
   {
     date: "Apr – May 2026",
     title: "Built the Carpooling & Ride-Sharing System",
+    kind: "project",
     detail: "45+ API endpoints and real-time messaging with Socket.IO.",
   },
   {
     date: "May 2026",
     title: "Full Stack Development with MERN certificate",
+    kind: "cert",
     detail: "Cisco thinkQbator.",
   },
   {
     date: "Jun – Jul 2026",
     title: "DSA Placement Boot Camp",
+    kind: "training",
     detail: "Arrays, strings, recursion, dynamic programming in C++ and Java.",
   },
   {
     date: "Aug – Sep 2026",
     title: "Built Chat with your Document",
+    kind: "project",
     detail: "RAG app on MongoDB Atlas Vector Search and Gemini, deployed on Vercel.",
   },
 ];

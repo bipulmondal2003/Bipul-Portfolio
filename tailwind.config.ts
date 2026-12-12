@@ -13,8 +13,10 @@ const config: Config = {
         line: token("line"),
         fg: token("fg"),
         muted: token("muted"),
-        path: token("path"),
-        pin: token("pin"),
+        path: token("path"), // electric blue: links, routes, primary accent
+        pin: token("pin"), // violet: secondary accent
+        glow: token("glow"), // cyan: lighting and highlights
+        on: token("on"), // text on accent fills
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
@@ -24,15 +26,16 @@ const config: Config = {
       keyframes: {
         drift: {
           "0%, 100%": { transform: "translate3d(0,0,0) scale(1)" },
-          "50%": { transform: "translate3d(3%, -4%, 0) scale(1.08)" },
+          "50%": { transform: "translate3d(4%, -5%, 0) scale(1.1)" },
         },
-        rise: {
-          from: { opacity: "0", transform: "translateY(22px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-14px)" },
         },
       },
       animation: {
-        drift: "drift 22s ease-in-out infinite",
+        drift: "drift 26s ease-in-out infinite",
+        float: "float 7s ease-in-out infinite",
       },
     },
   },

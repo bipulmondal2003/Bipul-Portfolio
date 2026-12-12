@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { useId } from "react";
 import type { ProjectId } from "@/data/site";
 
@@ -87,7 +88,7 @@ const specs: Record<ProjectId, Spec> = {
 
 export function ProjectDiagram({ id }: { id: ProjectId }) {
   const spec = specs[id];
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const markerId = `arrow-${useId().replace(/:/g, "")}`;
 
   return (

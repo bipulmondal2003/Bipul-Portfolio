@@ -2,18 +2,9 @@ import { ArrowUpRight } from "lucide-react";
 import { site } from "@/data/site";
 import { getGithubStats, type GithubStats } from "@/lib/github";
 import { GithubIcon } from "./Icons";
-import { SectionHeading } from "./SectionHeading";
 
 const WEEKS = 15;
-const LANG_COLORS = [
-  "bg-path",
-  "bg-pin",
-  "bg-path/60",
-  "bg-pin/60",
-  "bg-path/35",
-  "bg-pin/35",
-  "bg-muted/50",
-];
+const LANG_COLORS = ["bg-path", "bg-pin", "bg-glow", "bg-path/55", "bg-pin/55", "bg-glow/55", "bg-muted/50"];
 
 function buildGrid(activity: Record<string, number>) {
   // Columns are weeks (Sunday first), ending with the current week.
@@ -41,13 +32,32 @@ function buildGrid(activity: Record<string, number>) {
 const level = (n: number) => (n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : 3);
 const cellClass = ["bg-line/60", "bg-path/30", "bg-path/60", "bg-path"];
 
+function Header() {
+  return (
+    <div className="flex items-start justify-between gap-4">
+      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-path to-pin text-on">
+        <GithubIcon size={24} />
+      </span>
+      <a
+        href={site.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="link inline-flex items-center gap-1 text-sm"
+      >
+        @{site.githubUser} <ArrowUpRight size={15} aria-hidden />
+      </a>
+    </div>
+  );
+}
+
 function Fallback() {
   return (
-    <div className="glass rounded-3xl p-8 sm:p-10">
-      <p className="text-lg">Live GitHub numbers aren&apos;t loading right now.</p>
-      <p className="mt-2 max-w-xl text-muted">
-        GitHub&apos;s public API may be busy or rate-limited. The profile always has the latest repositories and
-        activity.
+    <div>
+      <Header />
+      <h3 className="heading mt-6 text-2xl">GitHub</h3>
+      <p className="mt-3 max-w-md text-muted">
+        Live GitHub numbers aren&apos;t loading right now. GitHub&apos;s public API may be busy or rate-limited. The
+        profile always has the latest repositories and activity.
       </p>
       <a href={site.github} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6">
         <GithubIcon size={16} /> Open GitHub profile
@@ -65,10 +75,23 @@ function Stats({ stats }: { stats: GithubStats }) {
   ].filter(Boolean) as { label: string; value: number }[];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-      <div className="glass rounded-3xl p-6 sm:p-8">
-        <h3 className="heading text-xl">Recent public activity</h3>
-        <div className="mt-5 overflow-x-auto pb-2">
+    <div>
+      <Header />
+      <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <h3 className="heading text-2xl sm:text-3xl">GitHub</h3>
+        <dl className="flex flex-wrap gap-x-8 gap-y-3">
+          {facts.map((f) => (
+            <div key={f.label}>
+              <dd className="heading text-4xl">{f.value}</dd>
+              <dt className="text-sm text-muted">{f.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="mt-8">
+        <p className="text-sm font-medium">Recent public activity</p>
+        <div data-lenis-prevent className="mt-3 overflow-x-auto pb-2">
           <div
             role="img"
             aria-label={`${stats.totalEvents} public contributions in the last 90 days`}
@@ -80,7 +103,7 @@ function Stats({ stats }: { stats: GithubStats }) {
                   <span
                     key={c.date}
                     title={c.future ? "" : `${c.count} on ${c.date}`}
-                    className={`h-4 w-4 rounded-[4px] sm:h-5 sm:w-5 ${
+                    className={`h-4 w-4 rounded-[4px] sm:h-[18px] sm:w-[18px] ${
                       c.future ? "bg-transparent" : cellClass[level(c.count)]
                     }`}
                   />
@@ -89,79 +112,45 @@ function Stats({ stats }: { stats: GithubStats }) {
             ))}
           </div>
         </div>
-        <p className="mt-3 text-sm text-muted">
+        <p className="mt-2 text-sm text-muted">
           {stats.totalEvents > 0
-            ? `${stats.totalEvents} public contributions in the last 90 days. Each square is one day, and it comes from GitHub's public events feed.`
+            ? `${stats.totalEvents} public contributions in the last 90 days, from GitHub's public events feed.`
             : "No public activity in the last 90 days."}
         </p>
       </div>
 
-      <div className="glass flex flex-col rounded-3xl p-6 sm:p-8">
-        <dl className="flex flex-wrap gap-x-10 gap-y-4">
-          {facts.map((f) => (
-            <div key={f.label}>
-              <dd className="heading text-4xl">{f.value}</dd>
-              <dt className="text-sm text-muted">{f.label}</dt>
-            </div>
-          ))}
-        </dl>
-
-        {stats.languages.length > 0 && (
-          <div className="mt-8">
-            <h3 className="heading text-xl">Languages by repository</h3>
-            <div
-              className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-line/60"
-              role="img"
-              aria-label={`Languages across ${stats.ownRepos} original repositories: ${stats.languages
-                .map((l) => `${l.name} ${Math.round(l.percent)}%`)
-                .join(", ")}`}
-            >
-              {stats.languages.map((l, i) => (
-                <span
-                  key={l.name}
-                  style={{ width: `${l.percent}%` }}
-                  className={LANG_COLORS[i % LANG_COLORS.length]}
-                />
-              ))}
-            </div>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-              {stats.languages.map((l, i) => (
-                <li key={l.name} className="flex items-center gap-2">
-                  <span className={`h-2.5 w-2.5 rounded-full ${LANG_COLORS[i % LANG_COLORS.length]}`} />
-                  <span>{l.name}</span>
-                  <span className="text-muted">{Math.round(l.percent)}%</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-xs text-muted">Counts each non-fork repository by its main language.</p>
+      {stats.languages.length > 0 && (
+        <div className="mt-8">
+          <p className="text-sm font-medium">Languages by repository</p>
+          <div
+            className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-line/60"
+            role="img"
+            aria-label={`Languages across ${stats.ownRepos} original repositories: ${stats.languages
+              .map((l) => `${l.name} ${Math.round(l.percent)}%`)
+              .join(", ")}`}
+          >
+            {stats.languages.map((l, i) => (
+              <span key={l.name} style={{ width: `${l.percent}%` }} className={LANG_COLORS[i % LANG_COLORS.length]} />
+            ))}
           </div>
-        )}
-      </div>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {stats.languages.map((l, i) => (
+              <li key={l.name} className="flex items-center gap-2">
+                <span className={`h-2.5 w-2.5 rounded-full ${LANG_COLORS[i % LANG_COLORS.length]}`} />
+                {l.name}
+                <span className="text-muted">{Math.round(l.percent)}%</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-muted">Each non-fork repository counted by its main language.</p>
+        </div>
+      )}
     </div>
   );
 }
 
-export async function GithubActivity() {
+/** Live GitHub numbers (refreshed hourly), with a graceful fallback when the API is unavailable. */
+export async function GithubCard() {
   const stats = await getGithubStats();
-
-  return (
-    <section id="activity" aria-labelledby="activity-title" className="section-y">
-      <div className="container-x">
-        <SectionHeading
-          id="activity-title"
-          title="GitHub activity"
-          note="Pulled from GitHub's public API and refreshed every hour."
-        />
-        {stats ? <Stats stats={stats} /> : <Fallback />}
-        <a
-          href={site.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link mt-6 inline-flex items-center gap-1"
-        >
-          See everything on github.com/{site.githubUser} <ArrowUpRight size={16} aria-hidden />
-        </a>
-      </div>
-    </section>
-  );
+  return stats ? <Stats stats={stats} /> : <Fallback />;
 }
