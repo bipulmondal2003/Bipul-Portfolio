@@ -390,12 +390,6 @@
 
 
 
-
-
-
-
-
-
 .portrait-scene {
   position: relative;
   isolation: isolate;
@@ -582,4 +576,113 @@
   .portrait-orbit,
   .portrait-tech,
   .portrait-platform { animation: none; }
+}
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   GRADIENT TEXT
+   ========================================================= */
+
+.text-gradient {
+  --name-gradient: linear-gradient(
+    90deg,
+    #f5b942,
+    #ff8a00,
+    #ff3d81,
+    #c084fc,
+    #22d3ee,
+    #34d399,
+    #f5b942
+  );
+  animation: text-glow 2.5s ease-in-out infinite alternate;
+}
+
+.name-letter {
+  background-image: var(--name-gradient);
+  background-size: 400% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation:
+    gradient-flow 5s linear infinite,
+    char-rise 1s cubic-bezier(0.16, 0.9, 0.2, 1) forwards;
+  animation-delay:
+    var(--color-delay, 0ms),
+    calc(var(--base-delay) + var(--i, 0) * 45ms);
+}
+
+/* Dark Mode */
+.dark .text-gradient {
+  --name-gradient: linear-gradient(
+    90deg,
+    #a5b4fc,
+    #f5c2e7,
+    #67e8f9,
+    #a5b4fc
+  );
+}
+
+/* Gradient Animation */
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Text Glow Animation */
+@keyframes text-glow {
+  from {
+    filter: drop-shadow(0 0 4px rgba(255, 174, 0, 0.25));
+  }
+
+  to {
+    filter:
+      drop-shadow(0 0 10px rgba(255, 61, 129, 0.4))
+      drop-shadow(0 0 18px rgba(34, 211, 238, 0.2));
+  }
+}
+
+/* =========================================================
+   GLOW EFFECTS
+   ========================================================= */
+
+.glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(238, 166, 42, 0.2),
+    0 0 25px -5px rgba(238, 166, 42, 0.4),
+    0 0 70px -18px rgba(238, 166, 42, 0.5);
+}
+
+.glow-text {
+  text-shadow:
+    0 0 10px rgba(238, 166, 42, 0.25),
+    0 0 30px rgba(238, 166, 42, 0.15);
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient,
+  .name-letter {
+    animation: none;
+  }
 }
