@@ -14,8 +14,14 @@ import { Spotlight } from "@/components/Spotlight";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s | ${site.name}` },
-  description: site.description,
+  // title: { default: site.title, template: `%s | ${site.name}` },
+  // description: site.description,
+  title: "Bipul Mondal | Full Stack Developer",
+  description:
+    "Portfolio of Bipul Mondal, a Computer Science student and Full Stack Developer.",
+  verification: {
+    google: "b7C2YcOktkVCnRljShz4VIBwcg06bj38JVInk2atSUE",
+  },
   applicationName: `${site.name} portfolio`,
   authors: [{ name: site.name, url: site.url }],
   keywords: [
